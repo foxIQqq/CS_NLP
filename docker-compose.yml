@@ -1,0 +1,18 @@
+services:
+  sms-llm:
+    build: .
+    container_name: sms-llm
+    ports:
+      - "11434:11434"
+      - "8000:8000"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+      - MODEL_NAME=qwen2.5:0.5b-instruct
+      - FASTAPI_HOST=0.0.0.0
+      - FASTAPI_PORT=8000
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
